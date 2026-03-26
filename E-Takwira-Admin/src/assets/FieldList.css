@@ -1,0 +1,271 @@
+:root {
+    --green-primary: #10B981;
+    --green-secondary: #059669;
+    --green-accent: #34D399;
+    --error-color: #f72585;
+    --background-color: #f4f4f4;
+    --card-background: #ffffff;
+    --text-primary: #2b2d42;
+    --text-secondary: #6c757d;
+    --delete-color: #ef4444;
+    --delete-hover: #dc2626;
+}
+
+.field-list-container {
+    flex: 1;
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+    overflow-y: auto;
+    max-height: calc(100vh - 120px);
+    border: 2px solid var(--green-accent);
+    transition: box-shadow 0.3s ease;
+}
+
+.field-list-container:hover {
+    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.15);
+}
+
+.field-list-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.field-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--background-color);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(16, 185, 129, 0.1);
+}
+
+.field-list-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.1);
+}
+
+.field-list-info {
+    flex: 1;
+    margin-right: 15px;
+    color: var(--text-primary);
+}
+
+.field-list-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.field-list-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.field-list-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.field-list-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+.field-list-slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked + .field-list-slider {
+    background-color: var(--green-primary);
+}
+
+input:checked + .field-list-slider:before {
+    transform: translateX(26px);
+}
+
+.field-list-round {
+    border-radius: 34px;
+}
+
+.field-list-round:before {
+    border-radius: 50%;
+}
+
+.field-list-extra-button,
+.field-list-delete-button {
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.field-list-extra-button {
+    background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+    color: white;
+    border: 1px solid transparent;
+}
+
+.field-list-extra-button:hover {
+    background: linear-gradient(135deg, var(--green-secondary), var(--green-primary));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.2);
+}
+
+.field-list-delete-button {
+    background-color: var(--delete-color);
+    color: white;
+    border: 1px solid transparent;
+}
+
+.field-list-delete-button:hover {
+    background-color: var(--delete-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.2);
+}
+
+.field-list-error-message {
+    color: var(--error-color);
+    background-color: rgba(247, 37, 133, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 15px;
+    animation: shake 0.5s ease-in-out;
+}
+
+.field-list-loading {
+    text-align: center;
+    padding: 20px;
+    color: var(--green-primary);
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.field-list-empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-secondary);
+    font-style: italic;
+    background-color: var(--background-color);
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Scrollbar styling */
+.field-list-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.field-list-container::-webkit-scrollbar-track {
+    background: var(--background-color);
+    border-radius: 4px;
+}
+
+.field-list-container::-webkit-scrollbar-thumb {
+    background: var(--green-accent);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.field-list-container::-webkit-scrollbar-thumb:hover {
+    background: var(--green-primary);
+}
+.field-list-bookings {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(16, 185, 129, 0.05);
+    border-radius: 8px;
+    border: 1px solid var(--green-accent);
+}
+
+.field-list-view-button {
+    background: linear-gradient(135deg, var(--green-primary), var(--green-accent));
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.field-list-view-button:hover {
+    background: linear-gradient(135deg, var(--green-secondary), var(--green-primary));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.2);
+}
+
+.bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bookings-table th,
+.bookings-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+}
+
+.bookings-table th {
+    background: var(--green-primary);
+    color: white;
+    font-weight: 600;
+}
+
+.bookings-table tr:hover {
+    background-color: rgba(16, 185, 129, 0.05);
+}
+
+.no-bookings {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-secondary);
+    font-style: italic;
+}

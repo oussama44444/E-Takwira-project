@@ -1,0 +1,123 @@
+.admin-dashboard-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f4f4f4;
+}
+
+.admin-logo-image {
+    height: 150px; 
+    width: auto; 
+    margin-right: 15px; 
+}
+
+.admin-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #359235;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+}
+
+.admin-title-text {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.admin-logout-button {
+    background-color: rgb(249, 35, 35);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    width: auto; 
+    display: flex;
+    align-items: center; 
+    gap: 8px; 
+    margin-right: 50px;
+}
+
+.admin-logout-button:hover {
+    background-color: darkred;
+}
+
+.admin-logout-icon {
+    height: 20px; 
+    width: auto;
+}
+
+.admin-fields-wrapper {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    gap: 20px;
+}
+
+.admin-approved-fields,
+.admin-unapproved-fields {
+    flex: 1;
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-fields-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: 60vh;
+    padding-right: 10px;
+}
+
+.admin-fields-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.admin-fields-list::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+}
+
+.admin-field-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eaeaea;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.admin-approve-button,
+.admin-unapprove-button {
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 20%;
+}
+
+.admin-approve-button {
+    background-color: green;
+    color: white;
+}
+
+.admin-approve-button:hover {
+    background-color: darkgreen;
+}
+
+.admin-unapprove-button {
+    background-color: rgb(255, 0, 0);
+    color: white;
+}
+
+.admin-unapprove-button:hover {
+    background-color: darkorange;
+}

@@ -1,0 +1,162 @@
+:root {
+    --green-primary: #10B981;
+    --green-secondary: #059669;
+    --green-accent: #34D399;
+    --error-color: #f72585;
+    --background-color: #f4f4f4;
+    --card-background: #ffffff;
+    --text-primary: #2b2d42;
+    --text-secondary: #6c757d;
+    --delete-color: #ef4444;
+    --delete-hover: #dc2626;
+}
+
+.field-owner-dashboard-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--background-color);
+}
+
+.field-owner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+    color: white;
+    padding: 15px 20px;
+    font-size: 18px;
+    height: 100px;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+}
+
+.field-owner-logo {
+    height: 150px; 
+    width: auto; 
+    margin-right: 15px;
+    transition: transform 0.3s ease;
+}
+
+.field-owner-logo:hover {
+    transform: scale(1.05);
+}
+
+.field-owner-title {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.field-owner-logout {
+    background: linear-gradient(135deg, var(--delete-color), var(--delete-hover));
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 8px;
+    width: auto; 
+    display: flex;
+    align-items: center; 
+    gap: 8px; 
+    margin-right: 50px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.field-owner-logout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+}
+
+.field-owner-logout-icon {
+    height: 20px; 
+    width: auto;
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s ease;
+}
+
+.field-owner-logout:hover .field-owner-logout-icon {
+    transform: translateX(3px);
+}
+
+.field-owner-main-content {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    gap: 20px;
+    height: calc(100vh - 100px);
+}
+
+.field-owner-form-container,
+.field-owner-fields-container {
+    flex: 1;
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid var(--green-accent);
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    width: 50%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.field-owner-form-container:hover,
+.field-owner-fields-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.15);
+}
+
+/* Custom scrollbar */
+.field-owner-form-container::-webkit-scrollbar,
+.field-owner-fields-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.field-owner-form-container::-webkit-scrollbar-track,
+.field-owner-fields-container::-webkit-scrollbar-track {
+    background: var(--background-color);
+    border-radius: 4px;
+}
+
+.field-owner-form-container::-webkit-scrollbar-thumb,
+.field-owner-fields-container::-webkit-scrollbar-thumb {
+    background: var(--green-accent);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.field-owner-form-container::-webkit-scrollbar-thumb:hover,
+.field-owner-fields-container::-webkit-scrollbar-thumb:hover {
+    background: var(--green-primary);
+}
+
+/* Add responsive design for smaller screens */
+@media (max-width: 768px) {
+    .field-owner-main-content {
+        flex-direction: column;
+    }
+
+    .field-owner-form-container,
+    .field-owner-fields-container {
+        width: 100%;
+        max-height: none;
+    }
+
+    .field-owner-title {
+        font-size: 20px;
+    }
+
+    .field-owner-logout {
+        margin-right: 20px;
+        padding: 8px 15px;
+    }
+}

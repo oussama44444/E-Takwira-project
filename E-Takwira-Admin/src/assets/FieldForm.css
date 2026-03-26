@@ -1,0 +1,233 @@
+:root {
+    --green-primary: #10B981;
+    --green-secondary: #059669;
+    --green-accent: #34D399;
+    --error-color: #f72585;
+    --background-color: #f4f4f4;
+    --card-background: #ffffff;
+    --text-primary: #2b2d42;
+    --text-secondary: #6c757d;
+    --delete-color: #ef4444;
+    --delete-hover: #dc2626;
+}
+
+.field-form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+    background-color: var(--card-background);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+    border: 2px solid var(--green-accent);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.field-form-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.15);
+}
+
+.field-form-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.field-form-form label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    display: block;
+    font-size: 0.95em;
+    transition: color 0.3s ease;
+}
+
+.field-form-form input,
+.field-form-form select,
+.field-form-form textarea {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: var(--card-background);
+}
+
+.field-form-form input:focus,
+.field-form-form select:focus,
+.field-form-form textarea:focus {
+    border-color: var(--green-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    outline: none;
+}
+
+.field-form-form input[type="file"] {
+    padding: 10px;
+    border: 2px dashed var(--green-accent);
+    background-color: rgba(16, 185, 129, 0.05);
+    cursor: pointer;
+}
+
+.field-form-map-container {
+    height: 300px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--green-accent);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.1);
+}
+
+.field-form-availability-slot {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 15px;
+    background-color: var(--background-color);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.field-form-availability-slot:hover {
+    transform: translateX(5px);
+    background-color: rgba(16, 185, 129, 0.05);
+}
+
+.field-form-availability-slot select,
+.field-form-availability-slot input[type="time"] {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.field-form-image-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.field-form-image-container {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.field-form-image-container:hover {
+    transform: scale(1.05);
+}
+
+.field-form-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.3s ease;
+}
+
+.field-form-image-container:hover .field-form-preview-img {
+    filter: brightness(0.9);
+}
+
+.field-form-image-container button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: var(--delete-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.field-form-image-container:hover button {
+    opacity: 1;
+}
+
+.field-form-error-message {
+    color: var(--error-color);
+    background-color: rgba(247, 37, 133, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 15px;
+    animation: shake 0.5s ease-in-out;
+}
+
+.field-form-form button[type="submit"],
+.field-form-form button[type="button"]:not(.field-form-remove-button) {
+    background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.field-form-form button[type="submit"]:hover,
+.field-form-form button[type="button"]:not(.field-form-remove-button):hover {
+    background: linear-gradient(135deg, var(--green-secondary), var(--green-primary));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.2);
+}
+
+.field-form-form .field-form-remove-button {
+    background-color: var(--delete-color);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.field-form-form .field-form-remove-button:hover {
+    background-color: var(--delete-hover);
+    transform: scale(1.05);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Custom scrollbar */
+.field-form-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.field-form-container::-webkit-scrollbar-track {
+    background: var(--background-color);
+    border-radius: 4px;
+}
+
+.field-form-container::-webkit-scrollbar-thumb {
+    background: var(--green-accent);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.field-form-container::-webkit-scrollbar-thumb:hover {
+    background: var(--green-primary);
+}
